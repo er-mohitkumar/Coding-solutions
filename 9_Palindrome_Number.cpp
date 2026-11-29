@@ -7,6 +7,7 @@ public:
             y = y*10 + j;
             z = z/10;
         }
+        cout<<x<<" "<<y<<endl;
         return true?x==y:false;
     }
 };
