@@ -11,10 +11,10 @@ public:
             curSum += nums[i];
 
             int absoluteDiff = abs(curSum/(i+1));
-            cout<<"First -> "<<absoluteDiff<<endl;
+            cout<<"First -> "<<curSum<<" / "<<i+1<<endl;
             if(i!=n-1){
                 absoluteDiff = absoluteDiff - abs(prefixSum/(n-i-1));
-                cout<<"Second-> "<<absoluteDiff<<endl;
+                cout<<"Second-> "<<prefixSum<<" / "<<n-i-1<<endl;
             }
             if(minAbsDiff>absoluteDiff){
                 ansIndex = i;
