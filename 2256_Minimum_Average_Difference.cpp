@@ -1,7 +1,7 @@
 class Solution {
 public:
     int minimumAverageDifference(vector<int>& nums) {
-        int ans = INT_MAX, n = nums.size();
+        int minAbsDiff = INT_MAX, ansIndex = 0, n = nums.size();
         long long prefixSum = 0, curSum = 0;
         for(int i=0;i<n;i++){
             prefixSum += nums[i];
@@ -13,8 +13,11 @@ public:
             if(i!=n-1){
                 absoluteDiff = absoluteDiff - abs(prefixSum/(n-i-1));
             }
-            ans = min(ans, absoluteDiff);
+            if(minAbsDiff>absoluteDiff){
+                ansIndex = i;
+                minAbsDiff = absoluteDiff;
+            } 
         }
-        return ans;
+        return ansIndex;
     }
 };
