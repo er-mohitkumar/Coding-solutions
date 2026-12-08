@@ -9,9 +9,12 @@ public:
         for(int i=0;i<n;i++){
             prefixSum -= nums[i];
             curSum += nums[i];
+
             int absoluteDiff = abs(curSum/(i+1));
+            cout<<"First -> "<<absoluteDiff<<endl;
             if(i!=n-1){
                 absoluteDiff = absoluteDiff - abs(prefixSum/(n-i-1));
+                cout<<"Second-> "<<absoluteDiff<<endl;
             }
             if(minAbsDiff>absoluteDiff){
                 ansIndex = i;
