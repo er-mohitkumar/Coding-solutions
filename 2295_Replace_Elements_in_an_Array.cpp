@@ -2,12 +2,12 @@ class Solution {
 public:
     vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {
         unordered_map<int,int>mp;
-        for(int i=0;i<operations.size();i++){
-            mp[operations[i][0]] = operations[i][1];
-        }
         for(int i=0;i<nums.size();i++){
-            if(mp.find(nums[i])!=mp.end()){
-                nums[i]=mp[nums[i]];
+            mp[nums[i]] = i;
+        }
+        for(int i=0;i<operations.size();i++){
+            if(mp.find(operations[i][0])!=mp.end()){
+                nums[mp[operations[i][0]]] = operations[i][1];
             }
         }
         return nums;
